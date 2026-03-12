@@ -1,15 +1,34 @@
-# OneBit Quantiser: PTQTP Pipeline for Falcon-RW-1B
+# OneBit Quantiser: PTQTP Pipeline (Windows & 4GB GPU Optimized)
 
-This repository contains the pipeline necessary to quantize the `tiiuae/falcon-rw-1b` model exactly to a 1.58-bit ternary representation `{-1, 0, 1}` using Post-Training Quantization to Trit-Planes (PTQTP). The method relies only on the model weights without needing any calibration data or fine-tuning, solving optimization analytically over sub-groups of size `G=128`.
+This repository provides a high-efficiency pipeline to quantize LLMs (like Qwen-0.8B or Falcon-1B) to a 1.58-bit ternary representation `{-1, 0, 1}` using Post-Training Quantization to Trit-Planes (PTQTP). 
 
-## Setup
-On your GPU machine, install the requirements:
+## ⚡ Quick Start (One-Click Setup)
+
+If you are on a new machine (Windows or Linux) with a 4GB GPU, simply run:
+
 ```bash
-pip install -r requirements.txt
+python setup_and_run.py
 ```
 
+This script will automatically:
+1. Install all necessary dependencies.
+2. Download the optimized **Qwen3.5-0.8B** model (fits comfortably in 4GB VRAM).
+3. Execute the full PTQTP 1.58-bit quantization.
+4. Export the model to a standard HuggingFace-compatible format.
+5. Generate a full logs report in `pipeline_execution.log`.
+
+---
+
+## Guide for Windows Users
+
+1. **Install Python**: Ensure you have Python 3.10+ installed and added to your PATH.
+2. **GPU Drivers**: Install the latest NVIDIA drivers and CUDA Toolkit if you have an NVIDIA GPU.
+3. **Run**: Open PowerShell or Command Prompt in this folder and run `python setup_and_run.py`.
+
+---
+
 ## 🚀 The One-Click End-to-End Pipeline
-We have created a single orchestration script that will automatically run through the entire process, including downloading the model, executing the PTQTP quantization, exporting it to the HuggingFace format, running evaluation benchmarks, and logging all metrics seamlessly.
+We have created a single orchestration script that will automatically run through the entire process.
 
 ```bash
 python run_pipeline.py --device cuda
